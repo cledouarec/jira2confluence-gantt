@@ -30,34 +30,17 @@ your requirements file :
 pip install jira2confluence-gantt
 ```
 
+Python 3.11 or later is required.
+
 ### From sources
 
-All the project is managed with **Poetry**. To install it, please visit the
-[official page](https://python-poetry.org/docs/#installation) and follow these
-instructions :
+The project is managed with [uv](https://docs.astral.sh/uv/). It can be
+installed from the repository with :
 ```shell
-poetry shell
-poetry install --without dev
+uv tool install git+https://github.com/cledouarec/jira2confluence-gantt
 ```
 
-For the developers, it is useful to install extra tools like :
-* [commitizen](https://commitizen-tools.github.io/commitizen/)
-* [pre-commit](https://pre-commit.com)
-* [pytest](http://docs.pytest.org)
-* [ruff](https://docs.astral.sh/ruff/)
-
-These tools can be installed with the following command :
-```shell
-poetry install
-```
-The Git hooks can be installed with :
-```shell
-poetry run pre-commit install
-```
-The hooks can be run manually at any time :
-```shell
-poetry run pre-commit run --all-file
-```
+To set up a development environment, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Usage
 
