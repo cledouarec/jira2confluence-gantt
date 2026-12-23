@@ -1,9 +1,8 @@
 # Copyright 2021 Christophe Le Douarec
 """Unit tests for report."""
 
-
 from jira2confluencegantt.config import ChartEngine, Fields, Project, Report
-from jira2confluencegantt.report import _create_report_engine
+from jira2confluencegantt.report import _create_report_engine  # ruff: ignore[import-private-name] - the engine factory is tested directly
 from jira2confluencegantt.task import TaskList
 
 
