@@ -32,9 +32,10 @@ class ReportEngine:
         The `confluence_client` is optional, in the case which the client is
         not provided, only the gantt would be generated.
 
-        :param project: Project configuration.
-        :param tasks: Tasks list extracted from Jira.
-        :param confluence_client: Confluence client to publish report.
+        Args:
+            project: Project configuration.
+            tasks: Tasks list extracted from Jira.
+            confluence_client: Confluence client to publish report.
         """
         logger.debug("Create report engine")
 
@@ -62,9 +63,12 @@ class ReportEngine:
 
         This method is used to do conversion inside templates.
 
-        :param value: Input date to convert.
-        :param output_format: Output string format.
-        :return: Date converted in given string format
+        Args:
+            value: Input date to convert.
+            output_format: Output string format.
+
+        Returns:
+            Date converted in given string format
         """
         return value.strftime(output_format)
 
@@ -81,9 +85,12 @@ class ReportEngine:
     ) -> str:
         """Generate Confluence content from Jinja2 template.
 
-        :param template_name: Name of the template to use.
-        :param parameters: Parameters used by the template.
-        :return: Confluence content generated.
+        Args:
+            template_name: Name of the template to use.
+            parameters: Parameters used by the template.
+
+        Returns:
+            Confluence content generated.
         """
         logger.debug("Generated content from %s", template_name)
 
@@ -116,9 +123,10 @@ class ConfluenceEngine(ReportEngine):
         The `confluence_client` is optional, in the case which the client is
         not provided, only the gantt would be generated.
 
-        :param project: Project configuration.
-        :param tasks: Tasks list extracted from Jira.
-        :param confluence_client: Confluence client to publish report.
+        Args:
+            project: Project configuration.
+            tasks: Tasks list extracted from Jira.
+            confluence_client: Confluence client to publish report.
         """
         logger.debug("Create Confluence report engine")
 
@@ -192,9 +200,10 @@ class PlantUMLEngine(ReportEngine):
         The `confluence_client` is optional, in the case which the client is
         not provided, only the gantt would be generated.
 
-        :param project: Project configuration.
-        :param tasks: Tasks list extracted from Jira.
-        :param confluence_client: Confluence client to publish report.
+        Args:
+            project: Project configuration.
+            tasks: Tasks list extracted from Jira.
+            confluence_client: Confluence client to publish report.
         """
         logger.debug("Create PlantUML report engine")
 
@@ -254,9 +263,12 @@ def _tickets_from_project(jira_client: JiraClient, project: Project) -> list:
 
     The result list will be sorted by start date and end date.
 
-    :param jira_client: Jira client to retrieve tickets information.
-    :param project: Project configuration with JQL or fields to extract.
-    :return: Tickets list for this project.
+    Args:
+        jira_client: Jira client to retrieve tickets information.
+        project: Project configuration with JQL or fields to extract.
+
+    Returns:
+        Tickets list for this project.
     """
     start_date_field = project.fields.start_date
     end_date_field = project.fields.end_date
@@ -277,8 +289,11 @@ def _tickets_from_project(jira_client: JiraClient, project: Project) -> list:
     def _has_start_and_end_dates(ticket: dict) -> bool:
         """Check if the `ticket` has a start and end dates.
 
-        :param ticket: Ticket to test.
-        :return: Boolean status of the check.
+        Args:
+            ticket: Ticket to test.
+
+        Returns:
+            Boolean status of the check.
         """
         start_date = ticket["fields"].get(start_date_field)
         end_date = ticket["fields"].get(end_date_field)
@@ -298,9 +313,12 @@ def _create_tasks_from_tickets(tickets: list, project: Project) -> TaskList:
 
     The tasks list is ordered according to the start date field.
 
-    :param tickets: Tickets list.
-    :param project: Project configuration.
-    :return: Tasks list for this project.
+    Args:
+        tickets: Tickets list.
+        project: Project configuration.
+
+    Returns:
+        Tasks list for this project.
     """
     start_date_field = project.fields.start_date
     end_date_field = project.fields.end_date
@@ -358,10 +376,16 @@ def _create_report_engine(
     The `confluence_client` is optional, in the case which the client is not
     provided, only the gantt would be generated.
 
-    :param project: Project configuration with fields and links to use.
-    :param tasks: Tasks list extracted from Jira.
-    :param confluence_client: Confluence client to publish report.
-    :return: New report engine created.
+    Args:
+        project: Project configuration with fields and links to use.
+        tasks: Tasks list extracted from Jira.
+        confluence_client: Confluence client to publish report.
+
+    Returns:
+        New report engine created.
+
+    Raises:
+        ValueError: If the engine of the project is unknown.
     """
     chart_engine = project.report.engine
 
@@ -384,7 +408,8 @@ def _create_report_engine(
 def generate_all_reports(global_config: GlobalConfig) -> None:
     """Generate all reports given by `global_config`.
 
-    :param global_config: Global configuration.
+    Args:
+        global_config: Global configuration.
     """
     logger.info("Generate report on Confluence")
 
