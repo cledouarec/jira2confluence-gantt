@@ -356,7 +356,7 @@ requires-dist = [
 dev = [
     { name = "pre-commit", specifier = ">=4.5" },
     { name = "pytest", specifier = ">=9.0" },
-    { name = "ruff", specifier = ">=0.16" },
+    { name = "ruff", specifier = ">=0.17" },
 ]
 
 [[package]]
