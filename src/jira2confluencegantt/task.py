@@ -3,6 +3,7 @@
 
 import logging
 from datetime import date
+from typing import NoReturn
 
 from anytree import NodeMixin, PreOrderIter, RenderTree, find
 
@@ -13,7 +14,7 @@ logger = logging.getLogger()
 class Task(NodeMixin):
     """Manage task."""
 
-    def __init__(
+    def __init__(  # ruff: ignore[too-many-parameters, too-many-positional-parameters] - public constructor, its signature is kept
         self,
         key: str,
         summary: str,
@@ -21,8 +22,8 @@ class Task(NodeMixin):
         end_date: date,
         progress_in_percent: float = 0.0,
         blocking_tasks: list[str] | None = None,
-        parent=None,
-        children=None,
+        parent: "Task | TaskList | None" = None,
+        children: "list[Task] | None" = None,
     ) -> None:
         """Create the task with all attributes.
 
@@ -73,7 +74,7 @@ class TaskList(NodeMixin):
         #: Parent task
         self.parent = None
 
-    def _pre_attach(self, _):
+    def _pre_attach(self, _: object) -> NoReturn:  # ruff: ignore[unused-self] - anytree hook called on the node
         """Attach a parent task is forbidden.
 
         Raises:
@@ -81,7 +82,7 @@ class TaskList(NodeMixin):
         """
         raise RuntimeError
 
-    def _pre_detach(self, _):
+    def _pre_detach(self, _: object) -> NoReturn:  # ruff: ignore[unused-self] - anytree hook called on the node
         """Detach a parent task is forbidden.
 
         Raises:
