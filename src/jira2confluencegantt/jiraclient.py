@@ -1,3 +1,4 @@
+# Copyright 2021 Christophe Le Douarec
 """Client to communicate with Jira."""
 
 import logging
