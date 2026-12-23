@@ -20,3 +20,5 @@ jobs:
       run: uv sync
     - name: Run linters
       run: uv run pre-commit run --all-files
+    - name: Lint the whole project, pyproject.toml included
+      run: uv run ruff check .
