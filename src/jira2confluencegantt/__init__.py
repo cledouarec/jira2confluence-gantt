@@ -1,4 +1,9 @@
 # Copyright 2021 Christophe Le Douarec
-"""Module to generate gantt chart from jira and publish on Confluence."""
+"""Jira2Confluence Gantt.
 
-__version__ = "0.3.3"
+Gantt chart generator from Jira to Confluence
+"""
+
+from typing import Final
+
+__version__: Final[str] = "0.3.3"

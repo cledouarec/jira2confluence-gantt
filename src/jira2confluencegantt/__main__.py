@@ -1,10 +1,9 @@
-#! python3
+# Copyright 2021 Christophe Le Douarec
+"""Entry point for ``python -m jira2confluencegantt``."""
 
-"""Main script entry point to generate gantt chart."""
+import sys
 
 from jira2confluencegantt.cli import main
 
 if __name__ == "__main__":
-    # Entry point of gantt generator script.
-    # Execute only if run as a script.
-    main()
+    sys.exit(main())
