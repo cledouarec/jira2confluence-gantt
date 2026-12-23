@@ -334,8 +334,7 @@ def _create_tasks_from_tickets(tickets: list, project: Project) -> TaskList:
             if link.get("type", {}).get("inward") == link_type
             and "inwardIssue" in link
             and any(
-                _ticket["key"] == link["inwardIssue"]["key"]
-                for _ticket in tickets
+                other["key"] == link["inwardIssue"]["key"] for other in tickets
             )
         ]
 
