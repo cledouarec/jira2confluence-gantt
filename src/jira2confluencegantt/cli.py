@@ -1,3 +1,4 @@
+# Copyright 2021 Christophe Le Douarec
 """Main entry point to generate gantt chart."""
 
 import argparse

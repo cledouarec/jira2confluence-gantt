@@ -1,3 +1,4 @@
+# Copyright 2021 Christophe Le Douarec
 """Confluence report generation."""
 
 import logging
