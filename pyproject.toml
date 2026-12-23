@@ -23,7 +23,7 @@ classifiers = [
     "Topic :: Office/Business :: Scheduling",
     "Topic :: Utilities",
 ]
-packages = [{include = "jira2confluencegantt"}]
+packages = [{include = "jira2confluencegantt", from = "src"}]
 
 [tool.poetry.dependencies]
 python = "^3.10"
@@ -54,7 +54,7 @@ build-backend = "poetry.core.masonry.api"
 name = "cz_conventional_commits"
 version = "0.3.3"
 version_files = [
-    "jira2confluencegantt/__init__.py:__version__",
+    "src/jira2confluencegantt/__init__.py:__version__",
     "pyproject.toml:^version"
 ]
 style = [
