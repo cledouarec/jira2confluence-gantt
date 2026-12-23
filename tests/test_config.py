@@ -1,26 +1,26 @@
 # Copyright 2021 Christophe Le Douarec
 """Unit tests for config."""
 
-import os
+from pathlib import Path
 
 import pytest
 
 from jira2confluencegantt.config import GlobalConfig, load_global_config
 
+pytestmark = pytest.mark.usefixtures("_secrets")
 
-@pytest.fixture(autouse=True)
-def _secrets():
+
+@pytest.fixture
+def _secrets(monkeypatch: pytest.MonkeyPatch) -> None:
     """Set secrets as environment variables."""
-    os.environ["ATLASSIAN_USER"] = "Username"
-    os.environ["ATLASSIAN_TOKEN"] = "Token"  # noqa: S105
+    monkeypatch.setenv("ATLASSIAN_USER", "Username")
+    monkeypatch.setenv("ATLASSIAN_TOKEN", "Token")
 
 
 @pytest.fixture(scope="module")
-def script_loc(request):
+def script_loc(request: pytest.FixtureRequest) -> Path:
     """Return the directory of the currently running test script."""
-    # uses .join instead of .dirname so we get a LocalPath object instead of
-    # a string. LocalPath.join calls normpath for us when joining the path
-    return request.fspath.join("..")
+    return request.path.parent
 
 
 def test_load_config_with_invalid_file_extension() -> None:
@@ -35,89 +35,89 @@ def test_load_config_with_invalid_file_extension() -> None:
         load_global_config("config.test")
 
 
-def test_yaml_basic_config(script_loc) -> None:
+def test_yaml_basic_config(script_loc: Path) -> None:
     """Test YAML basic config.
 
     It must be loaded without errors.
     """
-    config = script_loc.join("../examples/basic_config.yaml")
+    config = str(script_loc / "../examples/basic_config.yaml")
     load_global_config(config)
 
 
-def test_json_basic_config(script_loc) -> None:
+def test_json_basic_config(script_loc: Path) -> None:
     """Test JSON basic config.
 
     It must be loaded without errors.
     """
-    config = script_loc.join("../examples/basic_config.json")
+    config = str(script_loc / "../examples/basic_config.json")
     load_global_config(config)
 
 
-def test_yaml_basic_with_dependency_links_config(script_loc) -> None:
+def test_yaml_basic_with_dependency_links_config(script_loc: Path) -> None:
     """Test YAML basic config with dependency links.
 
     It must be loaded without errors.
     """
-    config = script_loc.join(
-        "../examples/basic_with_dependency_link_config.yaml",
+    config = str(
+        script_loc / "../examples/basic_with_dependency_link_config.yaml",
     )
     load_global_config(config)
 
 
-def test_json_basic_with_dependency_links_config(script_loc) -> None:
+def test_json_basic_with_dependency_links_config(script_loc: Path) -> None:
     """Test JSON basic config with dependency links.
 
     It must be loaded without errors.
     """
-    config = script_loc.join(
-        "../examples/basic_with_dependency_link_config.json",
+    config = str(
+        script_loc / "../examples/basic_with_dependency_link_config.json",
     )
     load_global_config(config)
 
 
-def test_yaml_full_config(script_loc) -> None:
+def test_yaml_full_config(script_loc: Path) -> None:
     """Test YAML full config.
 
     It must be loaded without errors.
     """
-    config = script_loc.join("../examples/full_config.yaml")
+    config = str(script_loc / "../examples/full_config.yaml")
     load_global_config(config)
 
 
-def test_json_full_config(script_loc) -> None:
+def test_json_full_config(script_loc: Path) -> None:
     """Test JSON full config.
 
     It must be loaded without errors.
     """
-    config = script_loc.join("../examples/full_config.json")
+    config = str(script_loc / "../examples/full_config.json")
     load_global_config(config)
 
 
-def test_yaml_multi_projects_config(script_loc) -> None:
+def test_yaml_multi_projects_config(script_loc: Path) -> None:
     """Test YAML multi projects' config.
 
     It must be loaded without errors.
     """
-    config = script_loc.join("../examples/multi_projects_config.yaml")
+    config = str(script_loc / "../examples/multi_projects_config.yaml")
     load_global_config(config)
 
 
-def test_json_multi_projects_config(script_loc) -> None:
+def test_json_multi_projects_config(script_loc: Path) -> None:
     """Test JSON multi projects' config.
 
     It must be loaded without errors.
     """
-    config = script_loc.join("../examples/multi_projects_config.json")
+    config = str(script_loc / "../examples/multi_projects_config.json")
     load_global_config(config)
 
 
-def test_yaml_multi_projects_with_anchor_config(script_loc) -> None:
+def test_yaml_multi_projects_with_anchor_config(script_loc: Path) -> None:
     """Test YAML multi projects config with anchor.
 
     It must be loaded without errors.
     """
-    config = script_loc.join(
-        "../examples/multi_projects_with_anchor_config.yaml",
+    config = str(
+        script_loc / "../examples/multi_projects_with_anchor_config.yaml",
     )
     load_global_config(config)
 
