@@ -134,7 +134,7 @@ class GlobalConfig:
         {
             {
                 "secrets": {self.secrets.model_dump_json()},
-                "config": {self.config.model_dump_json()}
+                "config": {self.config.model_dump_json()},
             }
         }"""
 
@@ -241,7 +241,7 @@ def load_global_config(config_file: str) -> GlobalConfig:
             .yaml, .yml).
     """
     config_file_path = Path(config_file)
-    if config_file_path.suffix in [".yaml", ".yml"]:
+    if config_file_path.suffix in {".yaml", ".yml"}:
         config = _parse_yaml_config(config_file_path)
     elif config_file_path.suffix == ".json":
         config = _parse_json_config(config_file_path)
