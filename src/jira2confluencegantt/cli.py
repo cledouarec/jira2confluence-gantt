@@ -12,7 +12,11 @@ from .report import generate_all_reports
 
 
 def _create_argument_parser() -> argparse.ArgumentParser:
-    """Create the list of arguments supported and return the parser."""
+    """Create the parser of the supported arguments.
+
+    Returns:
+        The command line argument parser.
+    """
     parser = argparse.ArgumentParser()
     parser.add_argument(
         "-v",

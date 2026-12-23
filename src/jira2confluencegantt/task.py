@@ -26,14 +26,15 @@ class Task(NodeMixin):
     ) -> None:
         """Create the task with all attributes.
 
-        :param key: Task unique identifier.
-        :param summary: Task summary.
-        :param start_date: Start date of the task.
-        :param end_date: End date of the task.
-        :param progress_in_percent: Progress in percent of the task.
-        :param blocking_tasks: Tasks key list which block this task.
-        :param parent: Parent task.
-        :param children: Sub tasks.
+        Args:
+            key: Task unique identifier.
+            summary: Task summary.
+            start_date: Start date of the task.
+            end_date: End date of the task.
+            progress_in_percent: Progress in percent of the task.
+            blocking_tasks: Tasks key list which block this task.
+            parent: Parent task.
+            children: Sub tasks.
         """
         super().__init__()
         #: Task unique identifier
@@ -73,17 +74,26 @@ class TaskList(NodeMixin):
         self.parent = None
 
     def _pre_attach(self, _):
-        """Attach a parent task is forbidden."""
+        """Attach a parent task is forbidden.
+
+        Raises:
+            RuntimeError: Always, the task list is the root of the tree.
+        """
         raise RuntimeError
 
     def _pre_detach(self, _):
-        """Detach a parent task is forbidden."""
+        """Detach a parent task is forbidden.
+
+        Raises:
+            RuntimeError: Always, the task list is the root of the tree.
+        """
         raise RuntimeError
 
     def to_pre_order_list(self) -> list[Task]:
         """Create a list with the tasks pre-ordered (Depth-First Search).
 
-        :return: Tasks list sorted.
+        Returns:
+            Tasks list sorted.
         """
         return list(PreOrderIter(self, filter_=lambda task: not task.is_root))
 
@@ -91,9 +101,12 @@ class TaskList(NodeMixin):
 def find_task_by_key(tasks: TaskList, key: str) -> Task | None:
     """Find a task by a `key` identifier in `tasks` list.
 
-    :param tasks: Tasks list.
-    :param key: Key identifier.
-    :return: Task found or None.
+    Args:
+        tasks: Tasks list.
+        key: Key identifier.
+
+    Returns:
+        Task found or None.
     """
     return find(tasks, lambda task: not task.is_root and task.key == key)
 
@@ -101,7 +114,8 @@ def find_task_by_key(tasks: TaskList, key: str) -> Task | None:
 def print_tasks(tasks: TaskList) -> None:
     """Print the tasks tree.
 
-    :param tasks: Tasks list.
+    Args:
+        tasks: Tasks list.
     """
     for pre, _, node in RenderTree(tasks):
         if isinstance(node, TaskList):

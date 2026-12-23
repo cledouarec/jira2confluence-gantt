@@ -20,10 +20,14 @@ class ConfluenceClient:
     ) -> None:
         """Construct the Confluence client.
 
-        :param confluence_url: URL to connect to Confluence.
-        :param confluence_username: Username to connect to Confluence.
-        :param confluence_password: Password to connect to Confluence.
-        :raises Exception: If URL, username or password are invalids.
+        Args:
+            confluence_url: URL to connect to Confluence.
+            confluence_username: Username to connect to Confluence.
+            confluence_password: Password to connect to Confluence.
+
+        Raises:
+            ValueError: If URL, username or password are invalid.
+            RuntimeError: If the Confluence client cannot be created.
         """
         logger.debug("Create Confluence client")
 
@@ -70,10 +74,14 @@ class ConfluenceClient:
         The new page will be located under the `parent_page` and will have the
         given `title` and content `message` in Wiki markup format.
 
-        :param space: Confluence space.
-        :param parent_page: Name of the parent page.
-        :param title: Page title.
-        :param message: Page message.
+        Args:
+            space: Confluence space.
+            parent_page: Name of the parent page.
+            title: Page title.
+            message: Page message.
+
+        Raises:
+            RuntimeError: If the parent page is not found.
         """
         logger.debug("Create new page")
 

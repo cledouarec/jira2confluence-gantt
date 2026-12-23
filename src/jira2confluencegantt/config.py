@@ -127,7 +127,8 @@ class GlobalConfig:
     def json(self) -> str:
         """Return the configuration in json format.
 
-        :return: Configuration string in JSON format.
+        Returns:
+            Configuration string in JSON format.
         """
         return f"""
         {
@@ -138,9 +139,10 @@ class GlobalConfig:
         }"""
 
     def confluence_client(self) -> ConfluenceClient:
-        """Create and return a Jira client.
+        """Create and return a Confluence client.
 
-        :return: Jira client.
+        Returns:
+            Confluence client.
         """
         return ConfluenceClient(
             str(self.config.server.confluence),
@@ -151,7 +153,8 @@ class GlobalConfig:
     def jira_client(self) -> JiraClient:
         """Create and return a Jira client.
 
-        :return: Jira client.
+        Returns:
+            Jira client.
         """
         return JiraClient(
             str(self.config.server.jira),
@@ -180,8 +183,14 @@ class GlobalConfig:
 def _parse_yaml_config(yaml_config_file: Path) -> dict:
     """Construct the configuration from YAML file.
 
-    :param yaml_config_file: YAML configuration file to parse.
-    :raises Exception: If configuration file is invalid.
+    Args:
+        yaml_config_file: YAML configuration file to parse.
+
+    Returns:
+        Configuration parsed.
+
+    Raises:
+        ValueError: If configuration file is invalid.
     """
     logger.info("Parse YAML configuration from %s", yaml_config_file)
 
@@ -196,8 +205,14 @@ def _parse_yaml_config(yaml_config_file: Path) -> dict:
 def _parse_json_config(json_config_file: Path) -> dict:
     """Construct the configuration from JSON file.
 
-    :param json_config_file: JSON configuration file to parse.
-    :raises Exception: If configuration file is invalid.
+    Args:
+        json_config_file: JSON configuration file to parse.
+
+    Returns:
+        Configuration parsed.
+
+    Raises:
+        ValueError: If configuration file is invalid.
     """
     logger.info("Parse JSON configuration from %s", json_config_file)
 
@@ -212,11 +227,18 @@ def _parse_json_config(json_config_file: Path) -> dict:
 def load_global_config(config_file: str) -> GlobalConfig:
     """Load the configuration file (JSON or YAML) and the secrets.
 
-    :param config_file: Configuration file to parse.
-    :return: Configuration parsed.
-    :raises Exception: If configuration extension file is unknown (.json,
-    .yaml, .yml).
-    :raises ValidationError: If configuration is invalid.
+    The configuration and the secrets are validated by pydantic, which
+    raises a ``ValidationError`` if they are invalid.
+
+    Args:
+        config_file: Configuration file to parse.
+
+    Returns:
+        Configuration parsed.
+
+    Raises:
+        ValueError: If configuration extension file is unknown (.json,
+            .yaml, .yml).
     """
     config_file_path = Path(config_file)
     if config_file_path.suffix in [".yaml", ".yml"]:

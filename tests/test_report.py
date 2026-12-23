@@ -22,10 +22,11 @@ class ConfluenceClient:
         The new page will be located under the `parent_page` and will have the
         given `title` and content `message`.
 
-        :param space: Confluence space.
-        :param parent_page: Name of the parent page.
-        :param title: Page title.
-        :param message: Page message.
+        Args:
+            space: Confluence space.
+            parent_page: Name of the parent page.
+            title: Page title.
+            message: Page message.
         """
 
 

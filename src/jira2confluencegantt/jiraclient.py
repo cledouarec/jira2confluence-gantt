@@ -20,11 +20,14 @@ class JiraClient:
     ) -> None:
         """Construct the Jira client.
 
-        :param jira_url: URL to connect to Jira.
-        :param jira_username: Username to connect to Jira.
-        :param jira_password: Password to connect to Jira.
-        :raises Exception: If Jira server is unreachable or
-        authentication failed.
+        Args:
+            jira_url: URL to connect to Jira.
+            jira_username: Username to connect to Jira.
+            jira_password: Password to connect to Jira.
+
+        Raises:
+            ValueError: If URL, username or password are invalid.
+            RuntimeError: If the Jira client cannot be created.
         """
         logger.debug("Create Jira client")
 
@@ -52,17 +55,23 @@ class JiraClient:
     def ticket_field_value(self, key: str, field_name: str) -> str:
         """Get the value of the given `field_name` from an `key` identifier.
 
-        :param key: Ticket identifier.
-        :param field_name: Field name of the ticket to retrieve.
-        :return: Ticket value for the given field.
+        Args:
+            key: Ticket identifier.
+            field_name: Field name of the ticket to retrieve.
+
+        Returns:
+            Ticket value for the given field.
         """
         return str(self.__jira_client.issue_field_value(key, field_name))
 
     def ticket_title(self, key: str) -> str:
         """Get the title from an `key` identifier.
 
-        :param key: Ticket identifier.
-        :return: Ticket title.
+        Args:
+            key: Ticket identifier.
+
+        Returns:
+            Ticket title.
         """
         return self.ticket_field_value(key, "summary")
 
@@ -73,9 +82,12 @@ class JiraClient:
     ) -> list:
         """Get tickets from a `jql` request.
 
-        :param jql: JQL request to find tickets.
-        :param fields: list of fields, for example: ['priority', 'summary']
-        :return: Tickets list found.
+        Args:
+            jql: JQL request to find tickets.
+            fields: list of fields, for example: ['priority', 'summary']
+
+        Returns:
+            Tickets list found.
         """
         if fields is None:
             fields = "*all"
@@ -84,9 +96,12 @@ class JiraClient:
     def custom_field_id_from_name(self, custom_field_name: str) -> str:
         """Retrieve custom field identifier from custom field name.
 
-        :param custom_field_name: Custom field name to convert.
-        :return: Custom field identifier or name given in input if no custom
-        field match.
+        Args:
+            custom_field_name: Custom field name to convert.
+
+        Returns:
+            Custom field identifier or name given in input if no custom
+            field match.
         """
         all_custom_fields = self.__jira_client.get_all_custom_fields()
         for custom_field in all_custom_fields:
