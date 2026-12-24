@@ -6,4 +6,4 @@ Gantt chart generator from Jira to Confluence
 
 from typing import Final
 
-__version__: Final[str] = "0.3.3"
+__version__: Final[str] = "0.3.4"
