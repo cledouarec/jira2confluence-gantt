@@ -1,6 +1,6 @@
 [project]
 name = "jira2confluence-gantt"
-version = "0.3.3"
+version = "0.3.4"
 description = "Gantt chart generator from Jira to Confluence"
 authors = [
     { name = "Christophe Le Douarec", email = "ledouarec@gmail.com" },
