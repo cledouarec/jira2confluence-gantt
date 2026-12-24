@@ -130,13 +130,12 @@ class GlobalConfig:
         Returns:
             Configuration string in JSON format.
         """
-        return f"""
-        {
+        return json.dumps(
             {
-                "secrets": {self.secrets.model_dump_json()},
-                "config": {self.config.model_dump_json()},
-            }
-        }"""
+                "secrets": self.secrets.model_dump(mode="json"),
+                "config": self.config.model_dump(mode="json"),
+            },
+        )
 
     def confluence_client(self) -> ConfluenceClient:
         """Create and return a Confluence client.

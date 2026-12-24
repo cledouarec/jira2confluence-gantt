@@ -1,9 +1,11 @@
 # Copyright 2021 Christophe Le Douarec
 """Unit tests for config."""
 
+import json
 from pathlib import Path
 
 import pytest
+from pydantic import SecretStr
 
 from jira2confluencegantt.config import GlobalConfig, load_global_config
 
@@ -132,3 +134,26 @@ def test_config_with_empty_config() -> None:
         match="missing 1 required positional argument",
     ):
         GlobalConfig({})
+
+
+def test_global_config_json(
+    script_loc: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Test the JSON serialization of the global configuration.
+
+    It must be valid JSON containing the secrets and the configuration,
+    with the token masked.
+    """
+    monkeypatch.setenv("ATLASSIAN_TOKEN", "DoNotLeakThisToken")
+    config = str(script_loc / "../examples/basic_config.yaml")
+    output = load_global_config(config).json()
+
+    document = json.loads(output)
+    assert document["secrets"]["user"] == "Username"
+    assert document["secrets"]["token"] == str(SecretStr("Token"))
+    assert document["config"]["server"]["jira"] == (
+        "https://my.jira.server.com/"
+    )
+    assert document["config"]["projects"][0]["name"] == "Project name"
+    assert "DoNotLeakThisToken" not in output
