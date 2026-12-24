@@ -93,7 +93,10 @@ docstring-code-line-length = 79
 [tool.ruff.lint]
 preview = true
 select = ["ALL"]
-ignore = []
+ignore = [
+    # Conflicts with the formatter, which already adds the trailing commas.
+    "missing-trailing-comma",
+]
 
 [tool.ruff.lint.pydocstyle]
 convention = "google"
