@@ -10,6 +10,11 @@ on:
 jobs:
   release:
     name: "Release the new version merged on main"
+    # Two runs must not both see the version untagged and release it twice;
+    # a running release is never cancelled
+    concurrency:
+      group: ${{ github.workflow }}-release
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     permissions:
       actions: write
@@ -70,8 +75,21 @@ jobs:
         no_raise: "3,21"
         changelog_increment_filename: body.md
         git_redirect_stderr: true
-    - name: Open or update the pull request
+    # A run started before main moved would bump a stale commit: the run of
+    # the newer commit takes over
+    - name: Check that main has not moved since the run started
+      id: head
       if: env.REVISION != env.PREVIOUS_REVISION
+      run: |
+        head=$(git ls-remote origin "$GITHUB_REF" | cut -f1)
+        if [ "$head" = "$GITHUB_SHA" ]; then
+          echo "current=true" >> "$GITHUB_OUTPUT"
+        else
+          echo "current=false" >> "$GITHUB_OUTPUT"
+          echo "::notice::$GITHUB_REF moved from $GITHUB_SHA to $head, the newer run opens the pull request"
+        fi
+    - name: Open or update the pull request
+      if: env.REVISION != env.PREVIOUS_REVISION && steps.head.outputs.current == 'true'
       uses: peter-evans/create-pull-request@v8
       with:
         branch: bump-version

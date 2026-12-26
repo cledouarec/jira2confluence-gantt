@@ -1,6 +1,6 @@
 {
   "template": "https://github.com/cledouarec/template-python",
-  "commit": "6b632376fafb71888f5d27dff03a8a759d694bf7",
+  "commit": "33e58d976893377b742240c7fb19d4c4b1a5119b",
   "checkout": null,
   "context": {
     "cookiecutter": {
@@ -15,7 +15,7 @@
       "python_latest_version": "3.15",
       "cli": "yes",
       "_template": "https://github.com/cledouarec/template-python",
-      "_commit": "6b632376fafb71888f5d27dff03a8a759d694bf7"
+      "_commit": "33e58d976893377b742240c7fb19d4c4b1a5119b"
     }
   },
   "directory": null
